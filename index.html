@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohamed Mosbah — AI &amp; Software Engineer</title>
+<meta name="description" content="Mohamed Mosbah Mitwally — AI &amp; Software Engineer specializing in Computer Vision, Deep Learning, and Generative AI systems.">
+<style>
+  :root{
+    --bg:#0B0F19;
+    --bg-2:#0E1424;
+    --panel:#101728;
+    --panel-2:#131b30;
+    --line:rgba(148,163,184,0.12);
+    --line-strong:rgba(148,163,184,0.22);
+    --text:#E7EBF3;
+    --text-dim:#93A0B8;
+    --text-faint:#5C6883;
+    --blue:#3B82F6;
+    --cyan:#22D3EE;
+    --purple:#A855F7;
+    --mono: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.5;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit; text-decoration:none;}
+  ::selection{background:var(--blue); color:#fff;}
+
+  /* background texture */
+  .bg-grid{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background-image:
+      linear-gradient(rgba(148,163,184,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148,163,184,0.05) 1px, transparent 1px);
+    background-size:56px 56px;
+    mask-image:radial-gradient(ellipse 80% 60% at 50% 0%, #000 20%, transparent 75%);
+  }
+  .bg-glow{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background:
+      radial-gradient(560px 380px at 12% -5%, rgba(59,130,246,0.20), transparent 60%),
+      radial-gradient(620px 420px at 92% 8%, rgba(168,85,247,0.14), transparent 60%),
+      radial-gradient(500px 400px at 50% 100%, rgba(34,211,238,0.08), transparent 60%);
+  }
+
+  .wrap{max-width:1120px; margin:0 auto; padding:0 24px;}
+  section{position:relative; z-index:1;}
+
+  /* progress bar */
+  #progress{position:fixed; top:0; left:0; height:2px; width:0%; z-index:100;
+    background:linear-gradient(90deg,var(--blue),var(--cyan),var(--purple)); transition:width 0.1s linear;}
+
+  /* nav */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    backdrop-filter:blur(14px) saturate(140%);
+    background:rgba(11,15,25,0.65);
+    border-bottom:1px solid var(--line);
+  }
+  nav{max-width:1120px; margin:0 auto; padding:16px 24px; display:flex; align-items:center; justify-content:space-between;}
+  .logo{font-family:var(--mono); font-size:14px; letter-spacing:0.02em; color:var(--text); display:flex; align-items:center; gap:8px;}
+  .logo .dot{width:7px; height:7px; border-radius:50%; background:var(--cyan); box-shadow:0 0 10px var(--cyan); animation:pulse 2.4s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:1;} 50%{opacity:0.35;}}
+  .navlinks{display:flex; gap:28px; font-size:13.5px; color:var(--text-dim);}
+  .navlinks a{position:relative; padding:4px 0; transition:color 0.2s;}
+  .navlinks a:hover{color:var(--text);}
+  .navlinks a::after{content:''; position:absolute; left:0; bottom:0; width:0; height:1px; background:var(--cyan); transition:width 0.25s;}
+  .navlinks a:hover::after{width:100%;}
+  .navcta{font-family:var(--mono); font-size:12.5px; padding:8px 16px; border:1px solid var(--line-strong); border-radius:8px; transition:all 0.2s;}
+  .navcta:hover{border-color:var(--cyan); background:rgba(34,211,238,0.08); box-shadow:0 0 20px rgba(34,211,238,0.15);}
+  @media(max-width:800px){.navlinks{display:none;}}
+
+  /* hero */
+  .hero{min-height:100vh; display:flex; align-items:center; padding:140px 0 80px;}
+  .hero-grid{display:grid; grid-template-columns:1.15fr 0.85fr; gap:56px; align-items:center;}
+  @media(max-width:900px){.hero-grid{grid-template-columns:1fr; gap:48px;} .hero{padding-top:120px;}}
+
+  .eyebrow{font-family:var(--mono); font-size:12.5px; color:var(--cyan); letter-spacing:0.08em; text-transform:uppercase; display:flex; align-items:center; gap:10px; margin-bottom:22px;}
+  .eyebrow .line{width:28px; height:1px; background:var(--cyan);}
+  h1.hero-title{
+    font-size:clamp(2.4rem, 5.4vw, 4rem);
+    font-weight:700;
+    letter-spacing:-0.03em;
+    line-height:1.04;
+    margin-bottom:22px;
+  }
+  h1.hero-title .grad{
+    background:linear-gradient(100deg, var(--blue), var(--cyan) 55%, var(--purple));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .hero-sub{font-size:17px; color:var(--text-dim); max-width:520px; margin-bottom:34px;}
+  .hero-sub b{color:var(--text); font-weight:600;}
+  .cta-row{display:flex; flex-wrap:wrap; gap:12px; margin-bottom:44px;}
+  .btn{
+    font-family:var(--sans); font-size:14px; font-weight:600; padding:12px 22px; border-radius:10px;
+    display:inline-flex; align-items:center; gap:8px; transition:all 0.2s ease; cursor:pointer; border:1px solid transparent;
+  }
+  .btn-primary{background:linear-gradient(100deg,var(--blue),var(--cyan)); color:#04101F;}
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 10px 30px rgba(59,130,246,0.35);}
+  .btn-ghost{border:1px solid var(--line-strong); color:var(--text);}
+  .btn-ghost:hover{border-color:var(--purple); background:rgba(168,85,247,0.08); transform:translateY(-2px);}
+  .social-row{display:flex; gap:16px; align-items:center;}
+  .social-row a{width:38px; height:38px; border:1px solid var(--line); border-radius:10px; display:flex; align-items:center; justify-content:center; color:var(--text-dim); transition:all 0.2s;}
+  .social-row a:hover{color:var(--cyan); border-color:var(--cyan); transform:translateY(-2px);}
+
+  /* hero image / scan motif */
+  .hero-visual{display:flex; justify-content:center; align-items:center; position:relative;}
+  .scan-frame{position:relative; width:300px; height:300px;}
+  .scan-frame .ring{
+    position:absolute; inset:-14px; border-radius:50%;
+    background:conic-gradient(from 0deg, var(--blue), var(--cyan), var(--purple), var(--blue));
+    filter:blur(2px); animation:spin 7s linear infinite; opacity:0.85;
+  }
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .scan-frame .inner{
+    position:absolute; inset:6px; border-radius:50%; overflow:hidden;
+    background:radial-gradient(circle at 35% 25%, #1b2540, #0b0f19 70%);
+    display:flex; align-items:center; justify-content:center;
+    border:1px solid rgba(255,255,255,0.06);
+  }
+  .placeholder-text{font-family:var(--mono); font-size:11.5px; color:var(--text-faint); text-align:center; padding:20px; letter-spacing:0.02em;}
+  .corner{position:absolute; width:22px; height:22px; border-color:var(--cyan); opacity:0.9;}
+  .corner.tl{top:-10px; left:-10px; border-top:2px solid; border-left:2px solid;}
+  .corner.tr{top:-10px; right:-10px; border-top:2px solid; border-right:2px solid;}
+  .corner.bl{bottom:-10px; left:-10px; border-bottom:2px solid; border-left:2px solid;}
+  .corner.br{bottom:-10px; right:-10px; border-bottom:2px solid; border-right:2px solid;}
+  .scanline{position:absolute; left:6%; right:6%; height:1px; background:linear-gradient(90deg, transparent, var(--cyan), transparent); animation:scan 3.2s ease-in-out infinite; opacity:0.8;}
+  @keyframes scan{0%{top:8%;} 50%{top:88%;} 100%{top:8%;}}
+  .tag-chip{position:absolute; font-family:var(--mono); font-size:10.5px; padding:4px 9px; border-radius:6px; background:rgba(10,14,24,0.9); border:1px solid var(--line-strong); color:var(--cyan); white-space:nowrap;}
+
+  /* metric ticker */
+  .ticker-wrap{border-top:1px solid var(--line); border-bottom:1px solid var(--line); overflow:hidden; background:rgba(255,255,255,0.015);}
+  .ticker{display:flex; gap:0; width:max-content; animation:ticker 32s linear infinite;}
+  .ticker:hover{animation-play-state:paused;}
+  @keyframes ticker{from{transform:translateX(0);} to{transform:translateX(-50%);}}
+  .tick{font-family:var(--mono); font-size:12.5px; color:var(--text-dim); padding:14px 34px; border-right:1px solid var(--line); white-space:nowrap;}
+  .tick b{color:var(--cyan); font-weight:600;}
+
+  /* section shared */
+  .section{padding:110px 0;}
+  .section-head{margin-bottom:56px; max-width:640px;}
+  .kicker{font-family:var(--mono); font-size:12px; color:var(--purple); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:14px; display:flex; align-items:center; gap:10px;}
+  .kicker .line{width:20px; height:1px; background:var(--purple);}
+  h2.section-title{font-size:clamp(1.8rem,3.4vw,2.6rem); font-weight:700; letter-spacing:-0.02em; margin-bottom:14px;}
+  .section-desc{color:var(--text-dim); font-size:15.5px; max-width:560px;}
+
+  .reveal{opacity:0; transform:translateY(24px); transition:opacity 0.7s ease, transform 0.7s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  /* about */
+  .about-grid{display:grid; grid-template-columns:1fr 1fr; gap:60px;}
+  @media(max-width:860px){.about-grid{grid-template-columns:1fr;}}
+  .about-text p{color:var(--text-dim); font-size:15.5px; margin-bottom:18px;}
+  .about-text b{color:var(--text); font-weight:600;}
+  .facts{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  .fact{border:1px solid var(--line); border-radius:12px; padding:18px 20px; background:var(--panel);}
+  .fact .flabel{font-family:var(--mono); font-size:10.5px; color:var(--text-faint); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:8px;}
+  .fact .fval{font-size:14.5px; color:var(--text); font-weight:500;}
+
+  /* skills */
+  .skill-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+  @media(max-width:860px){.skill-grid{grid-template-columns:1fr 1fr;}}
+  @media(max-width:560px){.skill-grid{grid-template-columns:1fr;}}
+  .skill-card{border:1px solid var(--line); border-radius:14px; padding:22px; background:linear-gradient(180deg, var(--panel), var(--panel-2)); transition:border-color 0.25s, transform 0.25s;}
+  .skill-card:hover{border-color:var(--line-strong); transform:translateY(-3px);}
+  .skill-card h3{font-size:13px; font-family:var(--mono); color:var(--cyan); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:14px;}
+  .pill-row{display:flex; flex-wrap:wrap; gap:8px;}
+  .pill{font-size:12.5px; padding:6px 11px; border-radius:20px; border:1px solid var(--line-strong); color:var(--text-dim); background:rgba(255,255,255,0.02);}
+
+  /* projects */
+  .project{border:1px solid var(--line); border-radius:18px; margin-bottom:22px; background:linear-gradient(160deg, var(--panel), var(--panel-2)); overflow:hidden;}
+  .project-head{display:grid; grid-template-columns:280px 1fr; gap:0;}
+  @media(max-width:820px){.project-head{grid-template-columns:1fr;}}
+  .project-cover{background:radial-gradient(circle at 30% 20%, rgba(59,130,246,0.18), transparent 60%), var(--bg-2); border-right:1px solid var(--line); display:flex; align-items:center; justify-content:center; min-height:180px; padding:16px;}
+  @media(max-width:820px){.project-cover{border-right:none; border-bottom:1px solid var(--line);}}
+  .project-body{padding:26px 28px;}
+  .project-top{display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap; margin-bottom:10px;}
+  .project-name{font-size:19px; font-weight:700; letter-spacing:-0.01em;}
+  .status{font-family:var(--mono); font-size:10.5px; padding:4px 10px; border-radius:20px; text-transform:uppercase; letter-spacing:0.05em; white-space:nowrap; height:fit-content;}
+  .status.done{color:#6EE7B7; border:1px solid rgba(110,231,183,0.35); background:rgba(110,231,183,0.06);}
+  .status.progress{color:#FCD34D; border:1px solid rgba(252,211,77,0.35); background:rgba(252,211,77,0.06);}
+  .project-summary{color:var(--text-dim); font-size:14.5px; margin-bottom:14px;}
+  .tech-row{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:18px;}
+  .tech-chip{font-family:var(--mono); font-size:11px; color:var(--purple); border:1px solid rgba(168,85,247,0.3); background:rgba(168,85,247,0.06); padding:3px 9px; border-radius:6px;}
+  .project-actions{display:flex; gap:10px; flex-wrap:wrap;}
+  .mini-btn{font-size:12.5px; font-weight:600; padding:8px 14px; border-radius:8px; border:1px solid var(--line-strong); display:inline-flex; align-items:center; gap:6px; transition:all 0.2s; cursor:pointer;}
+  .mini-btn:hover{border-color:var(--cyan); color:var(--cyan);}
+  .mini-btn.primary{background:rgba(59,130,246,0.12); border-color:rgba(59,130,246,0.4); color:#93c5fd;}
+  .mini-btn.primary:hover{background:rgba(59,130,246,0.2);}
+
+  .details{max-height:0; overflow:hidden; transition:max-height 0.4s ease; border-top:1px solid var(--line);}
+  .details.open{max-height:2000px;}
+  .details-inner{padding:26px 28px; display:grid; grid-template-columns:1fr 1fr; gap:26px;}
+  @media(max-width:820px){.details-inner{grid-template-columns:1fr;}}
+  .dblock h4{font-family:var(--mono); font-size:11px; color:var(--cyan); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:8px;}
+  .dblock p, .dblock li{font-size:13.5px; color:var(--text-dim); line-height:1.6;}
+  .dblock ul{padding-left:18px; margin-top:4px;}
+  .metric-row{display:flex; flex-wrap:wrap; gap:10px; margin-top:6px;}
+  .metric{font-family:var(--mono); font-size:12px; border:1px solid var(--line-strong); border-radius:8px; padding:8px 12px; text-align:center; min-width:90px;}
+  .metric b{display:block; font-size:15px; color:var(--cyan);}
+  .shot-placeholder{border:1px dashed var(--line-strong); border-radius:10px; padding:14px; text-align:center; font-family:var(--mono); font-size:11px; color:var(--text-faint); margin-top:6px;}
+
+  /* timeline */
+  .timeline{position:relative; padding-left:32px; border-left:1px solid var(--line);}
+  .titem{position:relative; padding-bottom:38px;}
+  .titem:last-child{padding-bottom:0;}
+  .titem::before{content:''; position:absolute; left:-37px; top:4px; width:11px; height:11px; border-radius:50%; background:var(--bg); border:2px solid var(--cyan); box-shadow:0 0 12px rgba(34,211,238,0.5);}
+  .titem .tdate{font-family:var(--mono); font-size:11.5px; color:var(--text-faint); margin-bottom:6px;}
+  .titem h3{font-size:17px; font-weight:700; margin-bottom:4px;}
+  .titem .tsub{font-size:13.5px; color:var(--purple); margin-bottom:10px;}
+  .titem p{color:var(--text-dim); font-size:14px; margin-bottom:6px;}
+  .course-row{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px;}
+
+  /* placeholders section (kaggle/github/certs) */
+  .ph-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+  @media(max-width:860px){.ph-grid{grid-template-columns:1fr;}}
+  .ph-card{border:1px dashed var(--line-strong); border-radius:14px; padding:26px; text-align:center; color:var(--text-faint);}
+  .ph-card .ic{font-size:22px; margin-bottom:10px;}
+  .ph-card h4{font-family:var(--mono); font-size:12.5px; color:var(--text-dim); margin-bottom:6px; text-transform:uppercase; letter-spacing:0.05em;}
+  .ph-card p{font-size:12.5px;}
+
+  /* contact */
+  .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:50px;}
+  @media(max-width:860px){.contact-grid{grid-template-columns:1fr;}}
+  .contact-list a, .contact-list div{display:flex; align-items:center; gap:14px; padding:16px 0; border-bottom:1px solid var(--line); font-size:14.5px; color:var(--text-dim); transition:color 0.2s;}
+  .contact-list a:hover{color:var(--cyan);}
+  .ic-box{width:34px; height:34px; border-radius:9px; border:1px solid var(--line-strong); display:flex; align-items:center; justify-content:center; flex-shrink:0; color:var(--cyan);}
+  form{display:flex; flex-direction:column; gap:14px;}
+  .field{display:flex; flex-direction:column; gap:6px;}
+  .field label{font-family:var(--mono); font-size:11px; color:var(--text-faint); text-transform:uppercase; letter-spacing:0.05em;}
+  .field input, .field textarea{
+    background:var(--panel); border:1px solid var(--line-strong); border-radius:10px; padding:11px 14px; color:var(--text); font-size:14px; font-family:var(--sans); outline:none; transition:border-color 0.2s;
+  }
+  .field input:focus, .field textarea:focus{border-color:var(--cyan);}
+  .field textarea{resize:vertical; min-height:100px;}
+
+  footer{border-top:1px solid var(--line); padding:34px 0; margin-top:20px;}
+  .footer-row{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; font-size:12.5px; color:var(--text-faint); font-family:var(--mono);}
+
+  #toTop{position:fixed; bottom:24px; right:24px; width:44px; height:44px; border-radius:50%; background:var(--panel); border:1px solid var(--line-strong); display:flex; align-items:center; justify-content:center; color:var(--text-dim); cursor:pointer; opacity:0; pointer-events:none; transition:all 0.3s; z-index:40;}
+  #toTop.show{opacity:1; pointer-events:auto;}
+  #toTop:hover{border-color:var(--cyan); color:var(--cyan);}
+</style>
+</head>
+<body>
+
+<div class="bg-glow"></div>
+<div class="bg-grid"></div>
+<div id="progress"></div>
+
+<header>
+  <nav>
+    <div class="logo"><span class="dot"></span>MOSBAH.AI</div>
+    <div class="navlinks">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#more">Kaggle / GitHub</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="Mohamed_MosbahCV.pdf" class="navcta" download>📄 Résumé ↓</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div class="reveal in">
+      <div class="eyebrow"><span class="line"></span> AI &amp; SOFTWARE ENGINEER</div>
+      <h1 class="hero-title">Mohamed Mosbah — building systems that <span class="grad">see, reason, and act.</span></h1>
+      <p class="hero-sub">Computer Science graduate from <b>Assiut University</b> specializing in <b>computer vision</b>, <b>deep learning</b>, and applied <b>generative AI</b>. I design models end-to-end — from raw data to deployed, production-grade services.</p>
+      <div class="cta-row">
+        <a href="Mohamed_MosbahCV.pdf" class="btn btn-primary" download>📄 Download Résumé</a>
+        <a href="#projects" class="btn btn-ghost">View Projects</a>
+        <a href="#contact" class="btn btn-ghost">Contact Me</a>
+      </div>
+      <div class="social-row">
+        <a href="https://github.com/elsaawyy" title="GitHub" aria-label="GitHub">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.5v-1.75c-2.78.62-3.37-1.36-3.37-1.36-.46-1.18-1.11-1.5-1.11-1.5-.9-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.9 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.27 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.63 1.03 2.75 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9v2.82c0 .28.18.61.69.5A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/mohamed-mosbah-23a9502b3/" title="LinkedIn" aria-label="LinkedIn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 5a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM3.2 8.75h3.5V21H3.2V8.75Zm6.36 0H13v1.68h.05c.46-.87 1.6-1.79 3.3-1.79 3.52 0 4.17 2.32 4.17 5.34V21h-3.5v-5.4c0-1.29-.02-2.94-1.79-2.94-1.8 0-2.08 1.4-2.08 2.85V21H9.56V8.75Z"/></svg>
+        </a>
+        <a href="mailto:mohamedmosbah3017@gmail.com" title="Email" aria-label="Email">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal in">
+      <div class="scan-frame">
+        <div class="ring"></div>
+        <div class="inner">
+          <div class="scanline"></div>
+          <img src="images/meee.png" 
+           alt="Mohamed Mosbah" 
+           style="width:100%; height:100%; object-fit:cover; border-radius:50%; position:relative; z-index:2;" 
+           onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\'font-size:60px;font-weight:700;color:#3B82F6;font-family:monospace;\'>MM</div>';" />
+        </div>
+        <div class="corner tl"></div>
+        <div class="corner tr"></div>
+        <div class="corner bl"></div>
+        <div class="corner br"></div>
+        <div class="tag-chip" style="top:6%; left:-8%;">class: engineer</div>
+        <div class="tag-chip" style="bottom:8%; right:-14%;">conf: 0.97</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- METRIC TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker" id="ticker">
+    <span class="tick">AUC-ROC <b>0.8801</b> · UCF-Crime anomaly detection</span>
+    <span class="tick"><b>+12.6%</b> over MIL benchmark paper</span>
+    <span class="tick">inference latency <b>~145ms</b> · FastAPI microservice</span>
+    <span class="tick"><b>210+</b> automated tests</span>
+    <span class="tick"><b>5-node</b> distributed database · Go / Python</span>
+    <span class="tick"><b>3×</b> parallel query throughput</span>
+    <span class="tick"><b>99.9%</b> read availability, &lt;10s failover</span>
+    <span class="tick"><b>47%</b> lift in lead conversion · Power BI dashboard</span>
+    <span class="tick">breast cancer survival model · <b>~87%</b> accuracy</span>
+    <!-- duplicate for seamless loop -->
+    <span class="tick">AUC-ROC <b>0.8801</b> · UCF-Crime anomaly detection</span>
+    <span class="tick"><b>+12.6%</b> over MIL benchmark paper</span>
+    <span class="tick">inference latency <b>~145ms</b> · FastAPI microservice</span>
+    <span class="tick"><b>210+</b> automated tests</span>
+    <span class="tick"><b>5-node</b> distributed database · Go / Python</span>
+    <span class="tick"><b>3×</b> parallel query throughput</span>
+    <span class="tick"><b>99.9%</b> read availability, &lt;10s failover</span>
+    <span class="tick"><b>47%</b> lift in lead conversion · Power BI dashboard</span>
+    <span class="tick">breast cancer survival model · <b>~87%</b> accuracy</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="reveal">
+        <div class="kicker"><span class="line"></span>ABOUT</div>
+        <h2 class="section-title">From coursework to production systems.</h2>
+        <div class="about-text">
+          <p>I'm <b>Mohamed Mosbah Mitwally</b>, a Computer Science &amp; Information Technology graduate from Assiut University (<b>Class of 2026</b>).</p>
+          <p>That interest took shape through my graduation project: a weakly-supervised anomaly detection pipeline for surveillance video, where I had to think as much about GPU-efficient inference and API latency as about model architecture. It's also shown up in a distributed database built from scratch in Go and Python, and in an agentic RAG assistant designed to run within a free-tier API budget — constraints that force more disciplined engineering, not less.</p>
+          <p>I'm currently looking for <b>Machine Learning Engineer, Computer Vision, or AI Engineer</b> roles and internships where I can keep building systems that are both technically rigorous and genuinely deployable.</p>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="facts">
+          <div class="fact"><div class="flabel">Based in</div><div class="fval">Cairo, Egypt</div></div>
+          <div class="fact"><div class="flabel">Graduated</div><div class="fval" style="color:var(--cyan);">✓ July 2026</div></div>
+          <div class="fact"><div class="flabel">University</div><div class="fval">Assiut University</div></div>
+          <div class="fact"><div class="flabel">Focus</div><div class="fval">Computer Vision · GenAI</div></div>
+          <div class="fact"><div class="flabel">Core stack</div><div class="fval">PyTorch · FastAPI · Go</div></div>
+          <div class="fact"><div class="flabel">Open to</div><div class="fval">MLE / CV / AI Intern roles</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section" id="skills">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="kicker"><span class="line"></span>SKILLS</div>
+      <h2 class="section-title">Technical toolkit</h2>
+      <p class="section-desc">Grouped by where each tool actually shows up in my work — not a percentage bar in sight.</p>
+    </div>
+    <div class="skill-grid">
+      <div class="skill-card reveal">
+        <h3>Languages</h3>
+        <div class="pill-row">
+          <span class="pill">Python</span><span class="pill">Go</span><span class="pill">C++</span><span class="pill">C#</span><span class="pill">Java</span><span class="pill">SQL</span><span class="pill">HTML/CSS</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <h3>Machine Learning &amp; Deep Learning</h3>
+        <div class="pill-row">
+          <span class="pill">PyTorch</span><span class="pill">Scikit-learn</span><span class="pill">XGBoost</span><span class="pill">YOLOv8</span><span class="pill">Multiple Instance Learning</span><span class="pill">mlxtend</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <h3>Generative AI &amp; Agents</h3>
+        <div class="pill-row">
+          <span class="pill">LangGraph</span><span class="pill">Gemini 2.5</span><span class="pill">Pinecone</span><span class="pill">Tavily</span><span class="pill">RAG</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <h3>Data &amp; Analytics</h3>
+        <div class="pill-row">
+          <span class="pill">NumPy</span><span class="pill">Pandas</span><span class="pill">Power BI</span><span class="pill">DAX</span><span class="pill">ETL</span><span class="pill">Data Modeling</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <h3>Databases &amp; Vector Stores</h3>
+        <div class="pill-row">
+          <span class="pill">MySQL</span><span class="pill">MariaDB</span><span class="pill">SQL Server</span><span class="pill">SQLite</span><span class="pill">Pinecone</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <h3>Backend, Tools &amp; Deployment</h3>
+        <div class="pill-row">
+          <span class="pill">FastAPI</span><span class="pill">Flask</span><span class="pill">Streamlit</span><span class="pill">HTMX</span><span class="pill">Git / GitHub</span><span class="pill">Jupyter</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="section" id="projects">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="kicker"><span class="line"></span>SELECTED WORK</div>
+      <h2 class="section-title">Projects</h2>
+      <p class="section-desc">Five projects spanning computer vision, distributed systems, agentic AI, and applied analytics. Expand any card for the full case study.</p>
+    </div>
+
+    <!-- Project 1 -->
+    <div class="project reveal">
+      <div class="project-head">
+        <div class="project-cover">
+  <img src="images/anomaly.png" 
+       alt="Anomaly Detection in Surveillance Videos" 
+       style="width:100%; height:100%; object-fit:cover; border-radius:8px;" 
+       onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\'padding:20px;color:var(--text-faint);font-family:monospace;\'>📸 Image: anomaly-detection.jpg</div>';" />
+</div>
+        <div class="project-body">
+          <div class="project-top">
+            <div class="project-name">Real-World Anomaly Detection in Surveillance Videos</div>
+            <span class="status done">Graduation Project</span>
+          </div>
+          <p class="project-summary">A weakly-supervised system that fuses motion and object-detection features to flag anomalous events in surveillance video, trained with only video-level labels.</p>
+          <div class="tech-row">
+            <span class="tech-chip">PyTorch</span><span class="tech-chip">YOLOv8</span><span class="tech-chip">R3D</span><span class="tech-chip">Bi-GRU</span><span class="tech-chip">FastAPI</span><span class="tech-chip">UCF-Crime</span>
+          </div>
+          <div class="project-actions">
+            <button class="mini-btn primary" onclick="toggleDetails('p1')">Read More ↓</button>
+            <a class="mini-btn" href="https://github.com/Mhammedhelal/Real_world_Anomaly_Detection_in_Surveillance_Videos">[GITHUB_REPO]</a>
+          </div>
+        </div>
+      </div>
+      <div class="details" id="p1">
+        <div class="details-inner">
+          <div class="dblock">
+            <h4>Problem &amp; Objective</h4>
+            <p>Manually monitoring surveillance footage doesn't scale, and fully-supervised anomaly detectors need frame-level labels that are expensive to collect. The objective was to detect anomalous events using only coarse, video-level labels.</p>
+            <h4 style="margin-top:16px;">Dataset &amp; Methodology</h4>
+            <p>Trained and evaluated on <b style="color:var(--text)">UCF-Crime</b> across 13 anomaly classes, using Multiple Instance Learning so the model only ever sees a label for the whole video, not per-frame annotations.</p>
+          </div>
+          <div class="dblock">
+            <h4>Architecture</h4>
+            <p>Two parallel feature streams — an <b style="color:var(--text)">R3D</b> network for motion/temporal features and <b style="color:var(--text)">YOLOv8</b> for object-detection features — fused and passed through a bidirectional GRU for sequence-level anomaly scoring.</p>
+            <div class="shot-placeholder" style="padding:0; border:none; background:transparent;">
+  <img src="images/arch.png" 
+       alt="Model Architecture - R3D + YOLOv8 + Bi-GRU" 
+       style="width:100%; border-radius:8px; border:1px solid var(--line);" 
+       onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\'padding:20px;color:var(--text-faint);font-family:monospace;text-align:center;\'>⚠️ Image: anomaly-architecture.jpg<br>Add your architecture diagram here</div>';" />
+</div>
+            <h4 style="margin-top:16px;">Challenges &amp; Solutions</h4>
+            <p>Weak supervision made it hard to localize <i>where</i> in a clip an anomaly occurred; combining motion and object streams under MIL ranking loss improved both accuracy and spatial localization at inference.</p>
+          </div>
+          <div class="dblock" style="grid-column:1/-1;">
+            <h4>Results &amp; Performance</h4>
+            <div class="metric-row">
+              <div class="metric"><b>0.8801</b>AUC-ROC</div>
+              <div class="metric"><b>75.61%</b>Accuracy</div>
+              <div class="metric"><b>+12.6%</b>vs. MIL baseline</div>
+              <div class="metric"><b>~145ms</b>Inference latency</div>
+              <div class="metric"><b>210+</b>Automated tests</div>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px;">
+  <!-- Confusion Matrix -->
+  <div style="background:var(--panel); border:1px solid var(--line); border-radius:10px; overflow:hidden;">
+    <div style="padding:8px 14px; background:var(--panel-2); border-bottom:1px solid var(--line); font-family:var(--mono); font-size:11px; color:var(--text-faint);">
+      📊 Confusion Matrix
+    </div>
+    <img src="images/mooo.jpg" 
+         alt="Confusion Matrix - 13 Anomaly Classes" 
+         style="width:100%; display:block;" 
+         onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\'padding:40px 20px;text-align:center;color:var(--text-faint);font-family:monospace;font-size:12px;\'>📊 Confusion Matrix<br><span style=\'font-size:10px;\'>Add: images/anomaly-confusion-matrix.jpg</span></div>';" />
+  </div>
+  
+  <!-- System Screenshot -->
+  <div style="background:var(--panel); border:1px solid var(--line); border-radius:10px; overflow:hidden;">
+    <div style="padding:8px 14px; background:var(--panel-2); border-bottom:1px solid var(--line); font-family:var(--mono); font-size:11px; color:var(--text-faint);">
+      🖥️ System Demo
+    </div>
+    <img src="images/anomaly_detection.png" 
+         alt="FastAPI Microservice Demo" 
+         style="width:100%; display:block;" 
+         onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\'padding:40px 20px;text-align:center;color:var(--text-faint);font-family:monospace;font-size:12px;\'>🖥️ System Screenshot<br><span style=\'font-size:10px;\'>Add: images/anomaly-system-demo.jpg</span></div>';" />
+  </div>
+</div>
+            <h4 style="margin-top:16px;">Future Improvements &amp; Lessons Learned</h4>
+            <p>Next steps: temporal action localization beyond clip-level scores, and quantization for edge deployment. Biggest lesson — weak-label problems reward careful loss-function design more than architecture size.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 2 -->
+    <div class="project reveal">
+      <div class="project-head">
+       <div class="project-cover">
+  <img src="images/DDB.png" 
+       alt="Distributed Database Architecture" 
+       style="width:100%; height:100%; object-fit:cover; border-radius:8px;" 
+       onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\'padding:20px;color:var(--text-faint);font-family:monospace;\'>📸 Image: distributed-db.jpg</div>';" />
+</div>
+        <div class="project-body">
+          <div class="project-top">
+            <div class="project-name">Distributed Database &amp; Processing System</div>
+            <span class="status done">Academic Project · 3 months</span>
+          </div>
+          <p class="project-summary">A 5-node distributed database with consistent hashing, leader election, and a full MapReduce pipeline, built from scratch across Go and Python.</p>
+          <div class="tech-row">
+            <span class="tech-chip">Go</span><span class="tech-chip">Python</span><span class="tech-chip">MySQL</span><span class="tech-chip">REST API</span><span class="tech-chip">HTMX</span><span class="tech-chip">MapReduce</span>
+          </div>
+          <div class="project-actions">
+            <button class="mini-btn primary" onclick="toggleDetails('p2')">Read More ↓</button>
+            <a class="mini-btn" href="https://github.com/elsaawyy/distributed-database-system">[GITHUB_REPO]</a>
+          </div>
+        </div>
+      </div>
+      <div class="details" id="p2">
+        <div class="details-inner">
+          <div class="dblock">
+            <h4>Problem &amp; Objective</h4>
+            <p>Design a database layer that stays available and fast under node failure, and can distribute large batch jobs across heterogeneous workers.</p>
+            <h4 style="margin-top:16px;">Architecture</h4>
+            <p>Master node, dedicated reducer, and 3 heterogeneous Go/Python workers, sharding data across <b style="color:var(--text)">64 virtual shards</b> using consistent hashing.</p>
+          </div>
+          <div class="dblock">
+            <h4>Methodology</h4>
+            <p>Shard-level replication with MySQL advisory-lock leader election for fast failover, plus a full MapReduce pipeline handling 64KB file chunking, distributed mapping, and reducer-side aggregation.</p>
+            <h4 style="margin-top:16px;">Challenges &amp; Solutions</h4>
+            <p>Coordinating failover without split-brain was the hardest part; advisory locks in MySQL gave a simple, reliable mutual-exclusion primitive without adding a separate consensus service.</p>
+          </div>
+          <div class="dblock" style="grid-column:1/-1;">
+            <h4>Results &amp; Performance</h4>
+            <div class="metric-row">
+              <div class="metric"><b>3×</b>Query throughput</div>
+              <div class="metric"><b>&lt;10s</b>Master failover</div>
+              <div class="metric"><b>99.9%</b>Read availability</div>
+              <div class="metric"><b>64</b>Virtual shards</div>
+            </div>
+            <div class="shot-placeholder" style="margin-top:14px;">[SCREENSHOT_1] — live cluster monitoring dashboard</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 3 -->
+    <div class="project reveal">
+      <div class="project-head">
+        <div class="project-cover">
+  <img src="images/career.png" 
+       alt="Career Compass RAG System" 
+       style="width:100%; height:100%; object-fit:cover; border-radius:8px;" 
+       onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\'padding:20px;color:var(--text-faint);font-family:monospace;\'>📸 Image: career-compass.jpg</div>';" />
+</div>
+        <div class="project-body">
+          <div class="project-top">
+            <div class="project-name">Career Compass Mini — Agentic RAG System</div>
+            <span class="status done">Personal Project</span>
+          </div>
+          <p class="project-summary">A 4-node LangGraph agent that blends resume RAG, live web search, and persistent user profiles to deliver personalized career guidance.</p>
+          <div class="tech-row">
+            <span class="tech-chip">LangGraph</span><span class="tech-chip">Gemini 2.5 Flash-Lite</span><span class="tech-chip">Pinecone</span><span class="tech-chip">Tavily</span><span class="tech-chip">SQLite</span><span class="tech-chip">Streamlit</span>
+          </div>
+          <div class="project-actions">
+            <button class="mini-btn primary" onclick="toggleDetails('p3')">Read More ↓</button>
+            <a class="mini-btn" href="https://github.com/mazenshalaly/Career_Helper">[GITHUB_REPO]</a>
+          </div>
+        </div>
+      </div>
+      <div class="details" id="p3">
+        <div class="details-inner">
+          <div class="dblock">
+            <h4>Problem &amp; Objective</h4>
+            <p>Give job-seekers grounded, personalized career advice — without the hallucination risk of a raw LLM, and within a strict free-tier API budget.</p>
+            <h4 style="margin-top:16px;">Architecture</h4>
+            <p>A 4-node LangGraph agent combining resume RAG (Pinecone + Gemini embeddings, 3072-dim), live web search via Tavily, and a persistent SQLite user-profile store.</p>
+          </div>
+          <div class="dblock">
+            <h4>Methodology</h4>
+            <p>A rule-based query orchestrator routes each request so the pipeline uses <b style="color:var(--text)">one LLM call per query</b>, keeping the system inside Gemini's 1,000 requests/day free tier.</p>
+            <h4 style="margin-top:16px;">Results</h4>
+            <p>Built an evaluation framework comparing the agent against a raw-LLM baseline, measuring RAG effectiveness and hallucination reduction directly rather than by inspection.</p>
+          </div>
+          <div class="dblock" style="grid-column:1/-1;">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 4 -->
+    <div class="project reveal">
+      <div class="project-head">
+        <div class="project-cover">
+  <img src="images/PI.png" 
+       alt="Real Estate Analytics Dashboard" 
+       style="width:100%; height:100%; object-fit:cover; border-radius:8px;" 
+       onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\'padding:20px;color:var(--text-faint);font-family:monospace;\'>📸 Image: real-estate-dashboard.jpg</div>';" />
+</div>
+        <div class="project-body">
+          <div class="project-top">
+            <div class="project-name">Real Estate Analytics Dashboard</div>
+            <span class="status done">Data Analytics Bootcamp Capstone</span>
+          </div>
+          <p class="project-summary">A star-schema data model and a 10-page Power BI dashboard turning raw sales and lead data into decisions the business could act on.</p>
+          <div class="tech-row">
+            <span class="tech-chip">SQL Server</span><span class="tech-chip">Power BI</span><span class="tech-chip">DAX</span><span class="tech-chip">Data Modeling</span><span class="tech-chip">ETL</span>
+          </div>
+          <div class="project-actions">
+            <button class="mini-btn primary" onclick="toggleDetails('p4')">Read More ↓</button>
+          </div>
+        </div>
+      </div>
+      <div class="details" id="p4">
+        <div class="details-inner">
+          <div class="dblock">
+            <h4>Problem &amp; Objective</h4>
+            <p>Sales, lead, and agent-performance data lived across disconnected sources; the goal was a single reliable model and a dashboard fast enough for daily use.</p>
+            <h4 style="margin-top:16px;">Methodology</h4>
+            <p>Designed a 7-table star-schema database and wrote 15 advanced SQL queries (CTEs, window functions) to answer the core business questions.</p>
+          </div>
+          <div class="dblock">
+            <h4>Build</h4>
+            <p>A 10-page interactive Power BI dashboard with 40+ KPI cards, 50+ visualizations, and 20+ DAX measures, backed by 5 pre-aggregated tables for performance.</p>
+            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-top:12px;">
+  
+  <!-- Image 1: Dashboard Overview -->
+  <div style="background:var(--panel); border:1px solid var(--line); border-radius:8px; overflow:hidden;">
+    <div style="padding:6px 12px; background:var(--panel-2); border-bottom:1px solid var(--line); font-family:var(--mono); font-size:10px; color:var(--text-faint); text-align:center;">
+      📊 Dashboard Overview
+    </div>
+    <img src="images/1.jpeg" 
+         alt="Power BI Dashboard Overview" 
+         style="width:100%; display:block;" 
+         onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\'padding:30px 10px;text-align:center;color:var(--text-faint);font-family:monospace;font-size:11px;\'>📊 Add: dashboard-overview.jpg</div>';" />
+  </div>
+  
+  <!-- Image 2: KPI Cards -->
+  <div style="background:var(--panel); border:1px solid var(--line); border-radius:8px; overflow:hidden;">
+    <div style="padding:6px 12px; background:var(--panel-2); border-bottom:1px solid var(--line); font-family:var(--mono); font-size:10px; color:var(--text-faint); text-align:center;">
+      📈 KPI Metrics
+    </div>
+    <img src="images/2.jpeg" 
+         alt="KPI Cards" 
+         style="width:100%; display:block;" 
+         onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\'padding:30px 10px;text-align:center;color:var(--text-faint);font-family:monospace;font-size:11px;\'>📈 Add: dashboard-kpi.jpg</div>';" />
+  </div>
+  
+  <!-- Image 3: Charts -->
+  <div style="background:var(--panel); border:1px solid var(--line); border-radius:8px; overflow:hidden;">
+    <div style="padding:6px 12px; background:var(--panel-2); border-bottom:1px solid var(--line); font-family:var(--mono); font-size:10px; color:var(--text-faint); text-align:center;">
+      📉 Visualizations
+    </div>
+    <img src="images/3.jpeg" 
+         alt="Charts and Visualizations" 
+         style="width:100%; display:block;" 
+         onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\'padding:30px 10px;text-align:center;color:var(--text-faint);font-family:monospace;font-size:11px;\'>📉 Add: dashboard-charts.jpg</div>';" />
+  </div>
+  
+</div>
+          </div>
+          <div class="dblock" style="grid-column:1/-1;">
+            <h4>Results</h4>
+            <div class="metric-row">
+              <div class="metric"><b>47%</b>Lead conversion lift</div>
+              <div class="metric"><b>10</b>Dashboard pages</div>
+              <div class="metric"><b>50+</b>Visualizations</div>
+              <div class="metric"><b>Weeks→Min</b>Reporting time</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 5 -->
+    <div class="project reveal">
+      <div class="project-head">
+        <div class="project-cover">
+  <img src="images/breast.png" 
+       alt="Breast Cancer Survival Prediction" 
+       style="width:100%; height:100%; object-fit:cover; border-radius:8px;" 
+       onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\'padding:20px;color:var(--text-faint);font-family:monospace;\'>📸 Image: cancer-survival.jpg</div>';" />
+</div>
+        <div class="project-body">
+          <div class="project-top">
+            <div class="project-name">Breast Cancer Survival Prediction System</div>
+            <span class="status done">Jun – Jul 2025</span>
+          </div>
+          <p class="project-summary">A comparative modeling study and Streamlit app estimating patient survival outcomes from clinical features.</p>
+          <div class="tech-row">
+            <span class="tech-chip">Python</span><span class="tech-chip">Scikit-learn</span><span class="tech-chip">XGBoost</span><span class="tech-chip">Streamlit</span><span class="tech-chip">Pandas</span><span class="tech-chip">Seaborn</span>
+          </div>
+          <div class="project-actions">
+            <button class="mini-btn primary" onclick="toggleDetails('p5')">Read More ↓</button>
+            <a class="mini-btn" href="#">[GITHUB_REPO]</a>
+          </div>
+        </div>
+      </div>
+      <div class="details" id="p5">
+        <div class="details-inner">
+          <div class="dblock">
+            <h4>Dataset &amp; Methodology</h4>
+            <p>Analyzed 4,024 patient records across 16 clinical features, engineering variables such as Node Positivity Ratio and applying IQR-based outlier handling.</p>
+            <h4 style="margin-top:16px;">Models Compared</h4>
+            <ul><li>Logistic Regression</li><li>K-Nearest Neighbors</li><li>Random Forest</li><li>XGBoost</li></ul>
+          </div>
+          <div class="dblock">
+            <h4>Results</h4>
+            <p>Best model reached <b style="color:var(--text)">~87% prediction accuracy</b>, deployed as an interactive Streamlit app for real-time prediction with confusion-matrix and precision/recall visualizations.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="section" id="education">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="kicker"><span class="line"></span>BACKGROUND</div>
+      <h2 class="section-title">Education</h2>
+    </div>
+    <div class="timeline reveal">
+      <div class="titem">
+        <div class="tdate">2022 — 2026 (Graduating July 2026)</div>
+        <h3>B.Sc. in Computer Science &amp; Information Technology</h3>
+        <div class="tsub">Faculty of Computer Science and Information Technology, Assiut University</div>
+        <p>Coursework spanning theory, systems, and applied AI — the foundation for the project work above.</p>
+        <div class="course-row">
+          <span class="pill">Data Structures &amp; Algorithms (C++)</span>
+          <span class="pill">OOP (Java)</span>
+          <span class="pill">Probability &amp; Statistics (Python)</span>
+          <span class="pill">Linear Algebra</span>
+          <span class="pill">AI &amp; Machine Learning</span>
+          <span class="pill">Operating Systems</span>
+          <span class="pill">Computer Networks</span>
+          <span class="pill">DBMS &amp; Advanced Databases</span>
+          <span class="pill">Compiler Design</span>
+          <span class="pill">Parallel Computing</span>
+          <span class="pill">Data Mining</span>
+          <span class="pill">Cryptography</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KAGGLE / GITHUB / CERTS -->
+<section class="section" id="more">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="kicker"><span class="line"></span>ELSEWHERE</div>
+      <h2 class="section-title">Kaggle, GitHub &amp; Certifications</h2>
+      <p class="section-desc">Active projects, competitions, and credentials — all in one place.</p>
+    </div>
+    
+    <div class="ph-grid reveal">
+      
+      <!-- Kaggle Card -->
+      <div class="ph-card">
+        <div class="ic">◈</div>
+        <h4>Kaggle</h4>
+        <p>
+          4 Competitions · Top 15% · 🥈 1 Silver<br>
+          3 Notebooks · 2 Datasets
+        </p>
+        <a href="https://www.kaggle.com/mo7amedmosba7" target="_blank" 
+           style="color:var(--blue); font-size:13px; transition:color 0.2s;"
+           onmouseover="this.style.color='var(--cyan)'" 
+           onmouseout="this.style.color='var(--blue)'">
+          View Profile →
+        </a>
+      </div>
+
+      <!-- GitHub Card -->
+      <div class="ph-card">
+        <div class="ic">◆</div>
+        <h4>GitHub Dashboard</h4>
+        <p>
+          anomaly-detection · distributed-db · career-compass<br>
+          400+ Contributions · Python · Go<br>
+          Latest: real-estate-dashboard
+        </p>
+        <a href="https://github.com/elsaawyy" target="_blank" 
+           style="color:var(--blue); font-size:13px; transition:color 0.2s;"
+           onmouseover="this.style.color='var(--cyan)'" 
+           onmouseout="this.style.color='var(--blue)'">
+          View Profile →
+        </a>
+      </div>
+
+      
+
+    </div>
+  </div>
+</section>
+
+<!-- RESUME -->
+<section class="section" id="resume">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="kicker"><span class="line"></span>DOCUMENT</div>
+      <h2 class="section-title">Résumé</h2>
+      <p class="section-desc">Preview my resume below or download the PDF.</p>
+    </div>
+    
+    <div class="reveal" style="border:1px solid var(--line); border-radius:16px; padding:24px; background:var(--panel);">
+      <!-- PDF Embed -->
+      <iframe src="Mohamed_MosbahCV.pdf" 
+              style="width:100%; height:550px; border:none; border-radius:8px; background:var(--bg);" 
+              loading="lazy">
+        <p>Your browser doesn't support PDF embedding. 
+           <a href="Mohamed_MosbahCV.pdf" download>Download the PDF instead.</a>
+        </p>
+      </iframe>
+      
+      <!-- Download Button -->
+      <div style="text-align:center; margin-top:18px;">
+        <a href="Mohamed_MosbahCV.pdf" class="btn btn-primary" style="display:inline-flex;" download>
+          ⬇️ Download Résumé (PDF)
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="kicker"><span class="line"></span>GET IN TOUCH</div>
+      <h2 class="section-title">Let's build something.</h2>
+      <p class="section-desc">Open to Machine Learning Engineer, Computer Vision, and AI Engineer roles &amp; internships.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-list reveal">
+        <a href="mailto:mohamedmosbah3017@gmail.com">
+          <span class="ic-box"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span>
+          mohamedmosbah3017@gmail.com
+        </a>
+        <div>
+          <span class="ic-box"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.68 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.32 1.85.55 2.81.68A2 2 0 0 1 22 16.92Z"/></svg></span>
+          01098742435
+        </div>
+        <div>
+          <span class="ic-box"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+          Cairo, Egypt
+        </div>
+        <a href="https://www.linkedin.com/in/mohamed-mosbah-23a9502b3/">
+          <span class="ic-box"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 5a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM3.2 8.75h3.5V21H3.2V8.75Zm6.36 0H13v1.68h.05c.46-.87 1.6-1.79 3.3-1.79 3.52 0 4.17 2.32 4.17 5.34V21h-3.5v-5.4c0-1.29-.02-2.94-1.79-2.94-1.8 0-2.08 1.4-2.08 2.85V21H9.56V8.75Z"/></svg></span>
+          LINKEDIN
+        </a>
+        <a href="https://github.com/elsaawyy">
+          <span class="ic-box"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.5v-1.75c-2.78.62-3.37-1.36-3.37-1.36-.46-1.18-1.11-1.5-1.11-1.5-.9-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.9 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.27 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.63 1.03 2.75 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9v2.82c0 .28.18.61.69.5A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"/></svg></span>
+          GITHUB
+        </a>
+      </div>
+<form action="https://formspree.io/f/xjgnrqlq" method="POST" class="reveal">
+  <input type="hidden" name="_captcha" value="false">
+  <div class="field"><label>Name</label><input type="text" name="name" required placeholder="Your name"></div>
+  <div class="field"><label>Email</label><input type="email" name="email" required placeholder="you@company.com"></div>
+  <div class="field"><label>Message</label><textarea name="message" required placeholder="Let's talk about..."></textarea></div>
+  <button type="submit" class="btn btn-primary" style="align-self:flex-start; border:none;">Send Message</button>
+</form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-row">
+    <span>© 2026 Mohamed Mosbah Mitwally</span>
+    <span></span>
+  </div>
+</footer>
+
+<div id="toTop" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m18 15-6-6-6 6"/></svg>
+</div>
+
+<script>
+  // scroll progress
+  const progress = document.getElementById('progress');
+  const toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+    progress.style.width = pct + '%';
+    toTop.classList.toggle('show', h.scrollTop > 600);
+  });
+
+  // scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  function toggleDetails(id){
+    const el = document.getElementById(id);
+    el.classList.toggle('open');
+  }
+</script>
+
+</body>
+</html>
