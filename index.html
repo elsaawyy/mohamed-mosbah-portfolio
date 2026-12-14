@@ -877,6 +877,82 @@
   </div>
 </section>
 
+<!-- CERTIFICATIONS -->
+<style>
+  .cert-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:16px;}
+  .cert-card{display:flex; gap:16px; align-items:flex-start; border:1px solid var(--line); border-radius:14px; padding:22px; background:linear-gradient(180deg, var(--panel), var(--panel-2)); transition:border-color 0.25s, transform 0.25s;}
+  .cert-card:hover{border-color:var(--line-strong); transform:translateY(-3px);}
+  .cert-ic{flex:0 0 44px; width:44px; height:44px; border-radius:10px; border:1px solid var(--line-strong); background:rgba(34,211,238,0.06); color:var(--cyan); display:flex; align-items:center; justify-content:center;}
+  .cert-body{min-width:0;}
+  .cert-date{font-family:var(--mono); font-size:11.5px; color:var(--purple); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:6px;}
+  .cert-card h3{font-size:16px; font-weight:600; line-height:1.35; margin-bottom:6px;}
+  .cert-issuer{font-size:13.5px; color:var(--text-dim);}
+  .cert-issuer b{color:var(--cyan); font-weight:500;}
+  .cert-card.has-img{flex-direction:column; gap:14px;}
+  .cert-card.has-img .cert-top{display:flex; gap:16px; align-items:flex-start;}
+  .cert-thumb{display:block; width:100%; border:1px solid var(--line); border-radius:10px; overflow:hidden; background:var(--bg);}
+  .cert-thumb img{width:100%; height:auto; transition:transform 0.3s;}
+  .cert-thumb:hover img{transform:scale(1.03);}
+  .cert-verify{font-family:var(--mono); font-size:12px; color:var(--blue); transition:color 0.2s;}
+  .cert-verify:hover{color:var(--cyan);}
+  @media(max-width:768px){
+    .cert-grid{grid-template-columns:1fr; gap:12px;}
+    .cert-card{padding:18px;}
+  }
+</style>
+<section class="section" id="certifications">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="kicker"><span class="line"></span>CREDENTIALS</div>
+      <h2 class="section-title">Courses &amp; Certifications</h2>
+      <p class="section-desc">Professional training in generative AI, deep learning, and cloud-native tooling.</p>
+    </div>
+
+    <div class="cert-grid reveal" id="certGrid"></div>
+  </div>
+</section>
+
+<script>
+  /* ============================================================
+     CERTIFICATIONS LIST — to add a new certificate:
+     1) put its image inside the "certs" folder
+     2) add ONE new line below (newest first)
+     "img" and "verify" are optional.
+     ============================================================ */
+  const CERTS = [
+    { date:"Dec 2026", title:"Generative AI Essentials: From Fundamentals to Real-World Applications", issuer:"IBM · Coursera", img:"certs/ibm-genai-essentials.png", verify:"https://coursera.org/verify/WEP07U0LNS1U" },
+    { date:"Dec 2026", title:"AI Foundations: How Artificial Intelligence Works", issuer:"IBM · Coursera", img:"certs/ibm-ai-foundations.png", verify:"https://coursera.org/verify/G8BJILMFZ8SL" },
+    { date:"Dec 2026", title:"Machine Learning with Python: Build Real-World ML Models", issuer:"IBM · Coursera", img:"certs/ibm-ml-python.png", verify:"https://coursera.org/verify/XGHQA3B2SARD" },
+    { date:"2026", title:"IBM Generative AI Engineering Professional Certificate", issuer:"IBM · Coursera" },
+    { date:"2026", title:"Neural Networks and Deep Learning", issuer:"DeepLearning.AI · Coursera" },
+    { date:"2026", title:"Introduction to Containers w/ Docker, Kubernetes & OpenShift", issuer:"IBM" },
+    { date:"Apr 2024", title:"Python Development Training", issuer:"Information Technology Institute (ITI)" }
+  ];
+
+  (function renderCerts(){
+    const grid = document.getElementById('certGrid');
+    if (!grid) return;
+    const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    const issuerHtml = t => { const i = t.indexOf(' · '); return i < 0 ? '<b>' + esc(t) + '</b>' : '<b>' + esc(t.slice(0,i)) + '</b>' + esc(t.slice(i)); };
+    const icon = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14 -1.5 8 5-3 5 3-1.5-8"/></svg>';
+    grid.innerHTML = CERTS.map(c => {
+      const head =
+        '<div class="cert-ic">' + icon + '</div>' +
+        '<div class="cert-body">' +
+          '<div class="cert-date">' + esc(c.date) + '</div>' +
+          '<h3>' + esc(c.title) + '</h3>' +
+          '<div class="cert-issuer">' + issuerHtml(c.issuer) + '</div>' +
+        '</div>';
+      if (!c.img) return '<div class="cert-card">' + head + '</div>';
+      return '<div class="cert-card has-img">' +
+        '<div class="cert-top">' + head + '</div>' +
+        '<a class="cert-thumb" href="' + esc(c.img) + '" target="_blank" rel="noopener"><img src="' + esc(c.img) + '" alt="Certificate: ' + esc(c.title) + '" loading="lazy"></a>' +
+        (c.verify ? '<a class="cert-verify" href="' + esc(c.verify) + '" target="_blank" rel="noopener">Verify on Coursera →</a>' : '') +
+      '</div>';
+    }).join('');
+  })();
+</script>
+
 <!-- KAGGLE / GITHUB / CERTS -->
 <section class="section" id="more">
   <div class="wrap">
